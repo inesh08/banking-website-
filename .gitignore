@@ -1,0 +1,12 @@
+node_modules/
+.expo/
+dist/
+npm-debug.*
+*.jks
+*.p8
+*.p12
+*.key
+.env
+.DS_Store
+firebase/functions/node_modules/
+firebase/functions/lib/

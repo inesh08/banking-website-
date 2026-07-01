@@ -1,0 +1,30 @@
+rules_version = '2';
+
+// Security rules are the REAL access control for a Firebase app. The web API key
+// is public; these rules are what prevent users from reading each other's data.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // A user may read/write ONLY their own profile document.
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Accounts: a user may read only accounts they own.
+    // Create is allowed only when ownerId == their uid and balance starts at 0.
+    // Updating balance from the client is DENIED — balance changes must go
+    // through a trusted Cloud Function (server-side), never the client.
+    match /accounts/{accountId} {
+      allow read: if request.auth != null
+                  && resource.data.ownerId == request.auth.uid;
+
+      allow create: if request.auth != null
+                    && request.resource.data.ownerId == request.auth.uid
+                    && request.resource.data.balance == 0
+                    && request.resource.data.status == 'ACTIVE';
+
+      // Clients may not directly mutate or delete accounts.
+      allow update, delete: if false;
+    }
+  }
+}

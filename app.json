@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "Banking App",
+    "slug": "banking-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "bankingapp",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#0B5FFF"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.example.bankingapp"
+    },
+    "android": {
+      "package": "com.example.bankingapp"
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": ["expo-router", "expo-secure-store"],
+    "extra": {
+      "firebaseApiKey": "REPLACE_ME",
+      "firebaseAuthDomain": "REPLACE_ME",
+      "firebaseProjectId": "REPLACE_ME",
+      "firebaseStorageBucket": "REPLACE_ME",
+      "firebaseMessagingSenderId": "REPLACE_ME",
+      "firebaseAppId": "REPLACE_ME"
+    }
+  }
+}
